@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders</title>
+    <link rel="stylesheet" th:href="@{/static/styles.css}" />
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f7f7; margin: 0; }
+        .container { max-width: 900px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 32px; }
+        .orders-title { font-size: 2rem; font-weight: 700; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 14px 10px; border-bottom: 1px solid #eee; text-align: left; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="orders-title">Orders</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}"></td>
+                <td th:text="${order.customerName}"></td>
+                <td>₹<span th:text="${order.total}"></span></td>
+                <td th:text="${order.status}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html> 

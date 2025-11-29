@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" th:href="@{/static/styles.css}" />
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f7f7; margin: 0; }
+        .cart-container { max-width: 800px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 32px; }
+        .cart-title { font-size: 2rem; font-weight: 700; margin-bottom: 24px; }
+        .cart-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+        .cart-table th, .cart-table td { padding: 14px 10px; border-bottom: 1px solid #eee; text-align: left; }
+        .cart-table th { background: #f2f2f2; }
+        .cart-total { font-size: 1.3rem; font-weight: 600; text-align: right; margin-bottom: 24px; }
+        .checkout-btn { background: #1a8917; color: #fff; border: none; padding: 14px 32px; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; float: right; }
+        .checkout-btn:hover { background: #166d13; }
+    </style>
+</head>
+<body>
+<div class="cart-container">
+    <div class="cart-title">Your Cart</div>
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${cartItems}">
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td>₹<span th:text="${item.product.price}"></span></td>
+                <td>₹<span th:text="${item.subtotal}"></span></td>
+                <td>
+                    <form th:action="@{/cart/remove}" method="post" style="display:inline;">
+                        <input type="hidden" name="productId" th:value="${item.product.id}" />
+                        <button type="submit" style="background:none;border:none;color:#c00;cursor:pointer;">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="cart-total">Total: ₹<span th:text="${cartTotal}"></span></div>
+    <form th:action="@{/checkout}" method="post">
+        <button type="submit" class="checkout-btn">Checkout</button>
+    </form>
+</div>
+</body>
+</html> 

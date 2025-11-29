@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+    <link rel="stylesheet" th:href="@{/static/styles.css}" />
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f7f7; margin: 0; }
+        .container { max-width: 900px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 32px; display: flex; gap: 40px; }
+        .product-img { width: 350px; height: 350px; object-fit: cover; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .details { flex: 1; display: flex; flex-direction: column; }
+        .product-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+        .product-desc { font-size: 1.1rem; color: #555; margin-bottom: 24px; }
+        .product-price { font-size: 1.5rem; color: #1a8917; font-weight: 600; margin-bottom: 24px; }
+        .add-cart-btn { background: #1a8917; color: #fff; border: none; padding: 14px 32px; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .add-cart-btn:hover { background: #166d13; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <img th:src="${product.imageUrl}" alt="Product Image" class="product-img" />
+    <div class="details">
+        <div class="product-title" th:text="${product.name}"></div>
+        <div class="product-desc" th:text="${product.description}"></div>
+        <div class="product-price">₹<span th:text="${product.price}"></span></div>
+        <form th:action="@{/cart/add}" method="post">
+            <input type="hidden" name="productId" th:value="${product.id}" />
+            <button type="submit" class="add-cart-btn">Add to Cart</button>
+        </form>
+    </div>
+</div>
+</body>
+</html> 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymGear | Shop</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f8f9fa; }
+        .navbar { background: #22223b; }
+        .navbar-brand, .nav-link, .navbar-nav .nav-link.active { color: #f2e9e4 !important; }
+        .product-card { box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-radius: 12px; background: #fff; transition: box-shadow 0.2s; }
+        .product-card:hover { box-shadow: 0 4px 16px rgba(34,34,59,0.15); }
+        .product-img { height: 200px; object-fit: cover; border-radius: 12px 12px 0 0; }
+        .product-title { font-weight: 600; color: #22223b; }
+        .product-price { color: #4a4e69; font-size: 1.1rem; font-weight: 500; }
+        .btn-shop { background: #9a8c98; color: #fff; border: none; border-radius: 8px; }
+        .btn-shop:hover { background: #4a4e69; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">GymGear</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Account</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <h2 class="mb-4 text-center" style="color:#22223b;">Shop Gym Gear</h2>
+    <div class="row g-4">
+        <div class="col-md-4 col-sm-6" th:each="product : ${products}">
+            <div class="product-card p-3 h-100 d-flex flex-column">
+                <a th:href="@{'/products/' + ${product.id}}" style="text-decoration:none;color:inherit;">
+                    <img th:src="${product.imageUrl}" class="product-img mb-3" alt="Product Image">
+                </a>
+                <div class="flex-grow-1">
+                    <div class="product-title mb-1" th:text="${product.name}"></div>
+                    <div class="mb-2 text-muted" th:text="${product.description}"></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <span class="product-price" th:text="'৳ ' + ${product.price}"></span>
+                    <button class="btn btn-shop">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
